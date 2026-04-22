@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аренда спецтехники в Ижевске | СпецТехИж</title>
+    <meta name="description" content="Профессиональная аренда спецтехники в Ижевске.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2554/2554902.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .hero-gradient { 
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+            url('https://picsum.photos/id/180/1920/1080'); 
+            background-size: cover; 
+            background-position: center; 
+        }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+        .modal-overlay { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); }
+        input:focus, textarea:focus { outline: none; border-color: #2563eb; ring: 2px; ring-color: #bfdbfe; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900">СПЕЦ<span class="text-blue-600">ТЕХ</span>ИЖ</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+                    <a href="#catalog" class="hover:text-blue-600 transition-colors">Каталог</a>
+                    <a href="#about" class="hover:text-blue-600 transition-colors">О компании</a>
+                    <a href="#why-us" class="hover:text-blue-600 transition-colors">Преимущества</a>
+                    <a href="#partners" class="text-blue-600 hover:text-blue-700 transition-colors font-semibold">Для Партнеров</a>
+                    <a href="#contacts" class="bg-slate-900 text-white px-5 py-2.5 rounded-full hover:bg-slate-800 transition-all shadow-lg shadow-slate-200">Связаться</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button type="button" class="text-slate-600" id="mobile-menu-btn">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-6 space-y-4 shadow-xl">
+            <a href="#catalog" class="block text-lg font-medium text-slate-700">Каталог</a>
+            <a href="#about" class="block text-lg font-medium text-slate-700">О компании</a>
+            <a href="#why-us" class="block text-lg font-medium text-slate-700">Преимущества</a>
+            <a href="#partners" class="block text-lg font-medium text-blue-600">Для Партнеров</a>
+            <a href="#contacts" class="block text-lg font-medium text-slate-700">Контакты</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20 min-h-[90vh] flex items-center hero-gradient overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-blue-600/20 border border-blue-400/30 text-blue-100 px-4 py-1.5 rounded-full text-sm font-medium mb-6 backdrop-blur-md">
+                    <span class="flex h-2 w-2 rounded-full bg-blue-400 animate-pulse"></span>
+                    Аренда спецтехники в Ижевске
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] mb-6">
+                    Надёжная техника для <span class="text-blue-400">ваших</span> задач
+                </h1>
+                <p class="text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl">
+                    Оперативный подбор и проверенная техника. Выполняем работы любой сложности точно в срок.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://vk.com/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#0077FF] hover:bg-[#0066EE] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-blue-900/20">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        ВКонтакте
+                    </a>
+                    <a href="https://max.ru/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-slate-900/20">
+                        <i data-lucide="external-link" class="w-5 h-5"></i>
+                        MAX
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Quick Bar -->
+    <div class="bg-slate-900 py-6 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="bg-blue-600/20 p-3 rounded-full">
+                    <i data-lucide="phone" class="w-6 h-6 text-blue-400"></i>
+                </div>
+                <div>
+                    <p class="text-slate-400 text-sm">Свяжитесь с нами</p>
+                    <a href="tel:89962168887" class="text-white text-2xl font-bold hover:text-blue-400 transition-colors">8 (996)-216-88-87</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+            <h2 class="text-blue-600 font-bold tracking-wider uppercase mb-4">Наш каталог</h2>
+            <h3 class="text-4xl font-extrabold text-slate-900">Техника для любых задач</h3>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Item 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 card-hover">
+                <div class="h-48 bg-slate-200 relative">
+                    <img src="https://picsum.photos/seed/tech1/400/300" class="w-full h-full object-cover" alt="Автокран">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Автокран до 35т</h4>
+                    <button onclick="openOrderModal('Автокран до 35 тонн')" class="w-full py-3 bg-slate-900 text-white rounded-xl font-semibold hover:bg-blue-600 transition-colors">Заказать</button>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 card-hover">
+                <div class="h-48 bg-slate-200 relative">
+                    <img src="https://picsum.photos/seed/tech2/400/300" class="w-full h-full object-cover" alt="Манипулятор">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Манипулятор</h4>
+                    <button onclick="openOrderModal('Манипулятор')" class="w-full py-3 bg-slate-900 text-white rounded-xl font-semibold hover:bg-blue-600 transition-colors">Заказать</button>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 card-hover">
+                <div class="h-48 bg-slate-200 relative">
+                    <img src="https://picsum.photos/seed/tech3/400/300" class="w-full h-full object-cover" alt="Экскаватор">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Экскаватор</h4>
+                    <button onclick="openOrderModal('Экскаватор')" class="w-full py-3 bg-slate-900 text-white rounded-xl font-semibold hover:bg-blue-600 transition-colors">Заказать</button>
+                </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 card-hover">
+                <div class="h-48 bg-slate-200 relative">
+                    <img src="https://picsum.photos/seed/tech4/400/300" class="w-full h-full object-cover" alt="Автовышка">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Автовышка</h4>
+                    <button onclick="openOrderModal('Автовышка')" class="w-full py-3 bg-slate-900 text-white rounded-xl font-semibold hover:bg-blue-600 transition-colors">Заказать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="py-24 bg-blue-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-white font-bold tracking-wider uppercase mb-4">Для владельцев техники</h2>
+            <h3 class="text-4xl font-extrabold text-white mb-8">Станьте нашим партнером</h3>
+            <button onclick="openPartnerModal()" class="bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-blue-50 transition-all shadow-xl">Разместить свою технику</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 text-center">
+        <p>&copy; 2026 СпецТехИж. Все права защищены.</p>
+    </footer>
+
+    <!-- Modals (Order & Partner) - Same as before, simplified for brevity -->
+    <div id="orderModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('orderModal')"></div>
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md relative z-10 p-8">
+            <h3 class="text-2xl font-bold mb-6">Заявка на <span id="selectedTechName" class="text-blue-600"></span></h3>
+            <form onsubmit="handleFormSubmit(event, 'Заявка принята!')" class="space-y-4">
+                <input type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border" placeholder="Ваше имя">
+                <input type="tel" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border" placeholder="Телефон">
+                <button type="submit" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="partnerModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('partnerModal')"></div>
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md relative z-10 p-8">
+            <h3 class="text-2xl font-bold mb-6">Регистрация партнера</h3>
+            <form onsubmit="handleFormSubmit(event, 'Вы стали партнером!')" class="space-y-4">
+                <input type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border" placeholder="Ваше имя/Организация">
+                <input type="tel" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border" placeholder="Телефон">
+                <input type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border" placeholder="Тип техники">
+                <button type="submit" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold">Разместить</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Modals
+        function openOrderModal(name) {
+            document.getElementById('selectedTechName').innerText = name;
+            document.getElementById('orderModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function openPartnerModal() {
+            document.getElementById('partnerModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        function handleFormSubmit(e, msg) {
+            e.preventDefault();
+            alert(msg);
+            closeModal(e.target.closest('div').id);
+        }
+
+        // SERVICE WORKER REGISTRATION (The "App" part)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SW registered!'))
+                    .catch(err => console.log('SW error:', err));
+            });
+        }
+    </script>
+</body>
+</html>
